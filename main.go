@@ -1,7 +1,7 @@
 package main
 
 import (
-	"complacent/handlers" // Replace with your actual module path
+	"complacent/handlers"
 	"log"
 	"net/http"
 )
@@ -12,8 +12,7 @@ func main() {
 	http.Handle("/", fs)
 
 	// API Handlers
-	http.HandleFunc("/1", handlers.Handler1)
-	http.HandleFunc("/2", handlers.Handler2)
+	http.HandleFunc("/hello", handlers.Hello)
 	http.HandleFunc("/time", handlers.Time)
 
 	log.Printf("Starting server at http://localhost:8080")
