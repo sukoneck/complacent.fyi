@@ -4,6 +4,7 @@ import (
 	"complacent/handlers"
 	"log"
 	"net/http"
+	"os"
 )
 
 func main() {
@@ -15,8 +16,14 @@ func main() {
 	http.HandleFunc("/hello", handlers.Hello)
 	http.HandleFunc("/time", handlers.Time)
 
-	log.Printf("Starting server at http://localhost:8080")
-	err := http.ListenAndServe(":8080", nil)
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
+
+	log.Printf("Starting server at http://localhost:%s", port)
+
+	err := http.ListenAndServe(":"+port, nil)
 	if err != nil {
 		log.Fatal(err)
 	}

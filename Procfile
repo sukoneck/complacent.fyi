@@ -1,1 +1,1 @@
-web: complacent
+web: go run main.go
