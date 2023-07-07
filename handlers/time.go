@@ -458,6 +458,6 @@ func Time(w http.ResponseWriter, r *http.Request) {
 		fmt.Fprintf(w, "it is %s in %s\n", currentTime, location)
 	} else {
 		// If it's not a browser, include the color codes
-		fmt.Fprintf(w, "it is \033[%dm%s\033[0m in %s\n", colorCode, currentTime, location)
+		fmt.Fprintf(w, "it is \033[%dm%s\033[0m in \033[%dm%s\033[0m\n", colorCode, currentTime, colorCode, location)
 	}
 }
