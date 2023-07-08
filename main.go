@@ -15,6 +15,7 @@ func main() {
 	// API Handlers
 	http.HandleFunc("/hello", handlers.Hello)
 	http.HandleFunc("/time", handlers.Time)
+	http.HandleFunc("/ip", handlers.Ip)
 
 	port := os.Getenv("PORT")
 	if port == "" {
