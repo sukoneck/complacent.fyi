@@ -21,6 +21,8 @@
       "END"
     ];
 
+    var length = 72;
+
     var contentDiv = document.getElementById('content');
     var unravelDiv = document.getElementById('unravel');
 
@@ -29,7 +31,6 @@
       var text = "";
       for (var i = 0; i < content.length; i++) {
           text += '<span style="display: block;">' + content[i] + '</span>';
-          // text += '<br/>' + content[i];
       }
       return text;
     }
@@ -69,29 +70,29 @@
       return text;
     }
 
-    function updateMaxIndent() {
-      if (cursor < 50) {
+    function updateMaxIndent(length) {
+      if (cursor < length) {
         maxIndent += Math.floor(maxIndent / 10) + 1;
-      } else if (cursor < 100) {
+      } else if (cursor < length * 2) {
         maxIndent -= Math.floor(maxIndent / 10) + 1;
-      } else if (cursor < 175) {
+      } else if (cursor < length * 2.75) {
         maxIndent++;
         maxIndent += Math.floor(maxIndent / 10) + 1;
       }
     }
 
-    function unravel(content) {
+    function unravel(content, length) {
       var text = "";
 
-      if (cursor < 50 || cursor < 100) {
+      if (cursor < length * 2) {
         text = formatContent(content[0], stageOne);
-      } else if (cursor < 175) {
+      } else if (cursor < length * 2.75) {
         text = formatContent([content[1]], stageTwo);
-      } else if (cursor == 175) { // Remove conditional for infinite scroll
+      } else if (cursor == length * 2.75) { // Remove conditional for infinite scroll
         text = stageThree(content[2]);
       }
 
-      updateMaxIndent();
+      updateMaxIndent(length);
       cursor++;
       return text;
     }
@@ -99,7 +100,7 @@
     // Trigger unravel
     unravelDiv.onscroll = function() {
       if ((unravelDiv.offsetHeight + unravelDiv.scrollTop) >= contentDiv.offsetHeight) {
-        contentDiv.innerHTML += unravel(content);
+        contentDiv.innerHTML += unravel(content, length);
       }
     };
   </script>
