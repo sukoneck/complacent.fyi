@@ -1,7 +1,7 @@
 package main
 
 import (
-	"complacent/handlers"
+	"complacent/modules"
 	"encoding/json"
 	"fmt"
 	"log"
@@ -15,19 +15,30 @@ import (
 var (
 	port = getEnvOrDefault("PORT", "8080")
 
-	allHandlers = map[string]func(http.ResponseWriter, *http.Request){
-		"hello": handlers.Hello,
-		"ip":    handlers.Ip,
-		"time":  handlers.Time,
+	moduleHandlers = map[string]func(http.ResponseWriter, *http.Request){
+		"hello": modules.Hello,
+		"ip":    modules.Ip,
+		"time":  modules.Time,
 	}
 
-	unravel = map[string]interface{}{
-		"mobile":  getEnvOrDefault("UNRAVEL_MOBILE", "52"),
-		"browser": getEnvOrDefault("UNRAVEL_BROWSER", "68"),
-		"contents": []string{
-			getEnvOrDefault("UNRAVEL_1", "complacently"),
-			getEnvOrDefault("UNRAVEL_2", "🫥"),
-			getEnvOrDefault("UNRAVEL_3", "END"),
+	website = map[string]map[string]interface{}{
+		"landing": {
+			"paths": []string{
+				"hello",
+				"ip",
+				"rand",
+				"time",
+				"unravel",
+			},
+		},
+		"unravel": {
+			"mobile":  getEnvOrDefault("UNRAVEL_MOBILE", "52"),
+			"browser": getEnvOrDefault("UNRAVEL_BROWSER", "68"),
+			"contents": []string{
+				getEnvOrDefault("UNRAVEL_1", "complacently"),
+				getEnvOrDefault("UNRAVEL_2", "🫥"),
+				getEnvOrDefault("UNRAVEL_3", "END"),
+			},
 		},
 	}
 )
@@ -47,7 +58,7 @@ func main() {
 	rand.Seed(time.Now().Unix())
 
 	// Create handlers from map
-	for route, handler := range allHandlers {
+	for route, handler := range moduleHandlers {
 		http.HandleFunc("/"+route, handler)
 		handlerFuncs = append(handlerFuncs, handler) // for randler
 	}
@@ -66,8 +77,14 @@ func main() {
 		}
 	})
 
-	http.HandleFunc("/unravel/config", func(w http.ResponseWriter, r *http.Request) {
-		json.NewEncoder(w).Encode(unravel)
+	http.HandleFunc("/config/", func(w http.ResponseWriter, r *http.Request) {
+		path := strings.TrimPrefix(r.URL.Path, "/config/")
+		if config, ok := website[path]; ok {
+			w.Header().Set("Content-Type", "application/json")
+			json.NewEncoder(w).Encode(config)
+		} else {
+			http.Error(w, "whoopsies", http.StatusNotFound)
+		}
 	})
 
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
@@ -76,7 +93,7 @@ func main() {
 			http.ServeFile(w, r, "./website"+r.URL.Path)
 		} else {
 			var paths []string
-			for path := range allHandlers {
+			for path := range moduleHandlers {
 				paths = append(paths, "curl complacent.fyi/"+path)
 			}
 			paths = append(paths, "curl complacent.fyi/rand")
