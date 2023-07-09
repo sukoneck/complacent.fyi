@@ -2,15 +2,25 @@ package main
 
 import (
 	"complacent/handlers"
+	"fmt"
 	"log"
 	"math/rand"
 	"net/http"
 	"os"
+	"strings"
 	"time"
 )
 
 var (
 	port = getEnvOrDefault("PORT", "8080")
+
+	handies = []string{
+		"hello",
+		"ip",
+		"rand",
+		"scroll",
+		"time",
+	}
 )
 
 type HandlerFunc func(http.ResponseWriter, *http.Request)
@@ -24,8 +34,15 @@ func getEnvOrDefault(key, defaultValue string) string {
 }
 
 func main() {
-	fs := http.FileServer(http.Dir("./website"))
-	http.Handle("/", fs)
+	// Root handler
+	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		// Serve website to browsers
+		if strings.Contains(r.Header.Get("User-Agent"), "Mozilla") {
+			http.ServeFile(w, r, "./website"+r.URL.Path)
+		} else {
+			fmt.Fprintf(w, "%s\n", strings.Join(handies, " "))
+		}
+	})
 
 	// initialize global pseudo random generator
 	rand.Seed(time.Now().Unix())

@@ -25,8 +25,6 @@
       flex-direction: column;
       height: 100vh;
       justify-content: center;
-      margin: 0;
-      padding: 0;
       background-color: black;
       color: aliceblue;
     }
@@ -34,21 +32,31 @@
         text-decoration: none;
         color: inherit;
     }
-    scroll {
-      height: 320px;
-      width: 250px;
-      overflow: auto;
-      text-align: left;
+    p {
+      margin-top: 4em;
+      margin-bottom: 8em;
+    }
+    p a {
+      display: block;
+      margin-top: 0.5em;
     }
   </style>
 </head>
 
 <body>
-  <h1>
+  <h1 onclick="alert('🫥')">
     🫥
   </h1>
+
   <h2>
     <a href="/scroll.html">complacent</a>.FYI
   </h2>
+
+  <p>
+    <a href="/hello" onclick="navigator.clipboard.writeText('curl complacent.fyi/hello')">hello</a>
+    <a href="/ip">ip</a>
+    <a href="/rand">rand</a>
+    <a href="/time">time</a>
+  </p>
 </body>
 </html>
