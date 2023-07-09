@@ -60,7 +60,7 @@
         var indent = Math.floor(Math.random() * (maxIndent + 1));
         text += '<span style="display: block; text-indent: ' + indent + 'ch">' + content[i] + '</span>';
       }
-      if (maxIndent < 20) {
+      if (maxIndent < 1000) {
         maxIndent++;
       }
       return text;

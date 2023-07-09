@@ -50,47 +50,5 @@
   <h2>
     <a href="/scroll.html">complacent</a>.FYI
   </h2>
-
-  <scroll id="scroll">
-    <div id="content"></div>
-  </scroll>
-
-  <script>
-    var contentDiv = document.getElementById('content');
-    var scrollDiv = document.getElementById('scroll');
-
-    // Initial fill to trigger scroll
-    function addVerticalWord(word) {
-      var text = "";
-      for (var i = 0; i < word.length; i++) {
-          text += '<br/>' + word[i];
-      }
-      return text;
-    }
-    var word = "complacently";
-    contentDiv.innerHTML += addVerticalWord(word) + addVerticalWord(word);
-
-    // Increase indentation
-    var maxIndent = 0;
-    function getRandomIndentedText(content) {
-      var text = "";
-      for (var i = 0; i < content.length; i++) {
-        var indent = Math.floor(Math.random() * (maxIndent + 1));
-        text += '<span style="display: block; text-indent: ' + indent + 'ch">' + content[i] + '</span>';
-      }
-      if (maxIndent < 20) {
-        maxIndent++;
-      }
-      return text;
-    }
-
-    // Infinite scroll
-    scrollDiv.onscroll = function() {
-      if ((scrollDiv.offsetHeight + scrollDiv.scrollTop) >= contentDiv.offsetHeight) {
-        var content = "complacently";
-        contentDiv.innerHTML += getRandomIndentedText(content);
-      }
-    };
-  </script>
 </body>
 </html>
