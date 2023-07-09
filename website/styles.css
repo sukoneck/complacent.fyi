@@ -21,7 +21,7 @@ p a {
   display: block;
   margin-top: 0.5em;
 }
-unravel {
+#unravel {
   height: 550px;
   width: 600px;
   overflow-x: hidden;
@@ -29,8 +29,9 @@ unravel {
   text-align: left;
 }
 @media only screen and (max-width: 600px) {
-  unravel {
-    height: 450px;
+  #unravel {
+    height: 400px;
     width: 250px;
+    margin-bottom: 100px;
   }
 }

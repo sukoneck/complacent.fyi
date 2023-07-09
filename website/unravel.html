@@ -15,94 +15,124 @@
   </unravel>
 
   <script>
-    var content = [
-      "complacently",
-      "🫥",
-      "END"
-    ];
+    // Get configurable variables
 
-    var length = 72;
+    fetch('/unravel/config')
+    .then(response => response.json())
+    .then(data => {
+      var lengths = {
+        "mobile": data.mobile,
+        "browser": data.browser
+      };
 
-    var contentDiv = document.getElementById('content');
-    var unravelDiv = document.getElementById('unravel');
+      var contents = [
+        data.contents[0],
+        data.contents[1],
+        data.contents[2]
+      ];
 
-    // Initial fill to trigger scroll
-    function initChar(content) {
-      var text = "";
-      for (var i = 0; i < content.length; i++) {
-          text += '<span style="display: block;">' + content[i] + '</span>';
-      }
-      return text;
-    }
+      // Determine length
 
-    function initContent(content, quantity) {
-      var text = "";
-      for (var i = 0; i < quantity; i++) {
-          text += initChar(content);
-      }
-      return text;
-    }
+      var length;
+      setLength();
 
-    contentDiv.innerHTML += initContent(content[0], 3);
+      window.addEventListener('resize', setLength);
 
-    //
-    var maxIndent = 0;
-    var cursor = 0;
-
-    function stageOne(char, indent) {
-      return '<span style="display: block; text-indent: ' + indent + 'ch">' + char + '</span>';
-    }
-
-    function stageTwo(char, indent) {
-      return '<span style="display: block; font-size: xx-large; text-indent: ' + indent + 'ch">' + char + '</span>';
-    }
-
-    function stageThree(string) {
-      return '<span style="display: block; text-align: center;">' + string + '</span>';
-    }
-
-    function formatContent(content, stageFunction) {
-      var text = "";
-      for (var i = 0; i < content.length; i++) {
-        var indent = Math.floor(Math.random() * (maxIndent + 1));
-        text += stageFunction(content[i], indent);
-      }
-      return text;
-    }
-
-    function updateMaxIndent(length) {
-      if (cursor < length) {
-        maxIndent += Math.floor(maxIndent / 10) + 1;
-      } else if (cursor < length * 2) {
-        maxIndent -= Math.floor(maxIndent / 10) + 1;
-      } else if (cursor < length * 2.75) {
-        maxIndent++;
-        maxIndent += Math.floor(maxIndent / 10) + 1;
-      }
-    }
-
-    function unravel(content, length) {
-      var text = "";
-
-      if (cursor < length * 2) {
-        text = formatContent(content[0], stageOne);
-      } else if (cursor < length * 2.75) {
-        text = formatContent([content[1]], stageTwo);
-      } else if (cursor == length * 2.75) { // Remove conditional for infinite scroll
-        text = stageThree(content[2]);
+      function setLength() {
+        // Smaller length for mobile
+        if (window.matchMedia("(max-width: 600px)").matches) {
+          length = lengths["mobile"];
+        } else {
+          length = lengths["browser"];
+        }
+        console.log("Length: "+length)
       }
 
-      updateMaxIndent(length);
-      cursor++;
-      return text;
-    }
+      // Initial fill to trigger scroll
 
-    // Trigger unravel
-    unravelDiv.onscroll = function() {
-      if ((unravelDiv.offsetHeight + unravelDiv.scrollTop) >= contentDiv.offsetHeight) {
-        contentDiv.innerHTML += unravel(content, length);
+      var contentDiv = document.getElementById('content');
+      var unravelDiv = document.getElementById('unravel');
+
+      function initChar(content) {
+        var text = "";
+        for (var i = 0; i < content.length; i++) {
+            text += '<span style="display: block;">' + content[i] + '</span>';
+        }
+        return text;
       }
-    };
+
+      function initContent(content, quantity) {
+        var text = "";
+        for (var i = 0; i < quantity; i++) {
+            text += initChar(content);
+        }
+        return text;
+      }
+
+      contentDiv.innerHTML += initContent(contents[0], 3);
+
+      // Unravel
+
+      var maxIndent = 0;
+      var cursor = 0;
+
+      function stageOne(char, indent) {
+        return '<span style="display: block; text-indent: ' + indent + 'ch">' + char + '</span>';
+      }
+
+      function stageTwo(char, indent) {
+        return '<span style="display: block; font-size: xx-large; text-indent: ' + indent + 'ch">' + char + '</span>';
+      }
+
+      function stageThree(string) {
+        return '<span style="display: block; text-align: center;">' + string + '</span>';
+      }
+
+      function formatContent(content, stageFunction) {
+        var text = "";
+        for (var i = 0; i < content.length; i++) {
+          var indent = Math.floor(Math.random() * (maxIndent + 1));
+          text += stageFunction(content[i], indent);
+        }
+        return text;
+      }
+
+      function updateMaxIndent(length) {
+        if (cursor < length) {
+          maxIndent += Math.floor(maxIndent / 10) + 1;
+        } else if (cursor < length * 2) {
+          maxIndent -= Math.floor(maxIndent / 10) + 1;
+        } else if (cursor < length * 2.75) {
+          maxIndent++;
+          maxIndent += Math.floor(maxIndent / 10) + 1;
+        }
+      }
+
+      function unravel(content, length) {
+        var text = "";
+
+        if (cursor < length * 2) {
+          text = formatContent(content[0], stageOne);
+        } else if (cursor < length * 2.75) {
+          text = formatContent([content[1]], stageTwo);
+        } else if (cursor == length * 2.75) { // Remove conditional for infinite scroll
+          text = stageThree(content[2]);
+        }
+
+        updateMaxIndent(length);
+        cursor++;
+        return text;
+      }
+
+      // Trigger unravel
+
+      unravelDiv.onscroll = function() {
+        if ((unravelDiv.offsetHeight + unravelDiv.scrollTop) >= contentDiv.offsetHeight) {
+          contentDiv.innerHTML += unravel(contents, length);
+        };
+      };
+
+    });
   </script>
 </body>
 </html>

@@ -2,6 +2,7 @@ package main
 
 import (
 	"complacent/handlers"
+	"encoding/json"
 	"fmt"
 	"log"
 	"math/rand"
@@ -19,14 +20,24 @@ var (
 		"ip":    handlers.Ip,
 		"time":  handlers.Time,
 	}
+
+	unravel = map[string]interface{}{
+		"mobile":  getEnvOrDefault("UNRAVEL_MOBILE", "52"),
+		"browser": getEnvOrDefault("UNRAVEL_BROWSER", "68"),
+		"contents": []string{
+			getEnvOrDefault("UNRAVEL_1", "complacently"),
+			getEnvOrDefault("UNRAVEL_2", "🫥"),
+			getEnvOrDefault("UNRAVEL_3", "END"),
+		},
+	}
 )
 
 func getEnvOrDefault(key, defaultValue string) string {
-	ret := os.Getenv(key)
-	if ret == "" {
-		ret = defaultValue
+	value, exists := os.LookupEnv(key)
+	if exists {
+		return value
 	}
-	return ret
+	return defaultValue
 }
 
 func main() {
@@ -53,6 +64,10 @@ func main() {
 		} else {
 			fmt.Fprintf(w, "https://complacent.fyi/unravel\n")
 		}
+	})
+
+	http.HandleFunc("/unravel/config", func(w http.ResponseWriter, r *http.Request) {
+		json.NewEncoder(w).Encode(unravel)
 	})
 
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
