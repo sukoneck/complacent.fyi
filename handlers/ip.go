@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"net"
 	"net/http"
+	"strings"
 )
 
 func Ip(w http.ResponseWriter, r *http.Request) {
@@ -17,10 +18,17 @@ func Ip(w http.ResponseWriter, r *http.Request) {
 		} else {
 			ip = remote
 		}
+	} else {
+		ips := strings.Split(ip, ",")
+		ip = strings.TrimSpace(ips[0])
 	}
 
 	if ip == "::1" || ip == "127.0.0.1" {
-		ip = "full pot of coffee"
+		if strings.Contains(r.Header.Get("User-Agent"), "Mozilla") {
+			ip = "full pot of coffee"
+		} else {
+			ip = "full pot of \033[0;33mcoffee"
+		}
 	}
 
 	fmt.Fprintln(w, ip)
