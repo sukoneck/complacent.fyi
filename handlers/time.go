@@ -433,7 +433,6 @@ var timeZones = []string{
 
 func Time(w http.ResponseWriter, r *http.Request) {
 	// Select a random time zone
-	rand.Seed(time.Now().UnixNano())
 	randomTimeZone := timeZones[rand.Intn(len(timeZones))]
 
 	// Random color

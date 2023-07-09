@@ -9,7 +9,7 @@ import (
 func Ip(w http.ResponseWriter, r *http.Request) {
 	ip, _, err := net.SplitHostPort(r.RemoteAddr)
 	if err != nil {
-		http.Error(w, "could not parse remote address", http.StatusInternalServerError)
+		http.Error(w, "whoopsies", http.StatusInternalServerError)
 		return
 	}
 

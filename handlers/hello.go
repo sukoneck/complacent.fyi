@@ -6,5 +6,5 @@ import (
 )
 
 func Hello(w http.ResponseWriter, r *http.Request) {
-	fmt.Fprintln(w, "Hello Sad World")
+	fmt.Fprintln(w, "👋")
 }
