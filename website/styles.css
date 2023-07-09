@@ -21,7 +21,7 @@ p a {
   display: block;
   margin-top: 0.5em;
 }
-scroll {
+unravel {
   height: 550px;
   width: 600px;
   overflow-x: hidden;
@@ -29,7 +29,7 @@ scroll {
   text-align: left;
 }
 @media only screen and (max-width: 600px) {
-  scroll {
+  unravel {
     height: 450px;
     width: 250px;
   }

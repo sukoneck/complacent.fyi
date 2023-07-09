@@ -46,12 +46,12 @@ func main() {
 		randler(w, r)
 	})
 
-	http.HandleFunc("/scroll", func(w http.ResponseWriter, r *http.Request) {
+	http.HandleFunc("/unravel", func(w http.ResponseWriter, r *http.Request) {
 		// Serve website to browsers
 		if strings.Contains(r.Header.Get("User-Agent"), "Mozilla") {
-			http.ServeFile(w, r, "./website/scroll.html")
+			http.ServeFile(w, r, "./website/unravel.html")
 		} else {
-			fmt.Fprintf(w, "https://complacent.fyi/scroll\n")
+			fmt.Fprintf(w, "https://complacent.fyi/unravel\n")
 		}
 	})
 
