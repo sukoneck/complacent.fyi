@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>complacent</title>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🫥</text></svg>"></link>
+  <link href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      text-align: center;
+      align-items: center;
+      display: flex;
+      font-family: 'Major Mono Display', monospace;
+      flex-direction: column;
+      height: 100vh;
+      justify-content: center;
+      margin: 0;
+      padding: 0;
+      background-color: black;
+      color: aliceblue;
+    }
+    scroll {
+      height: 550px;
+      width: 250px;
+      overflow: auto;
+      text-align: left;
+    }
+  </style>
+</head>
+
+<body>
+  <scroll id="scroll">
+    <div id="content"></div>
+  </scroll>
+
+  <script>
+    var contentDiv = document.getElementById('content');
+    var scrollDiv = document.getElementById('scroll');
+
+    // Initial fill to trigger scroll
+    function addVerticalWord(word) {
+      var text = "";
+      for (var i = 0; i < word.length; i++) {
+          text += '<br/>' + word[i];
+      }
+      return text;
+    }
+    var word = "complacently";
+    contentDiv.innerHTML += addVerticalWord(word) + addVerticalWord(word) + addVerticalWord(word);
+
+    // Increase indentation
+    var maxIndent = 0;
+    function getRandomIndentedText(content) {
+      var text = "";
+      for (var i = 0; i < content.length; i++) {
+        var indent = Math.floor(Math.random() * (maxIndent + 1));
+        text += '<span style="display: block; text-indent: ' + indent + 'ch">' + content[i] + '</span>';
+      }
+      if (maxIndent < 20) {
+        maxIndent++;
+      }
+      return text;
+    }
+
+    // Infinite scroll
+    scrollDiv.onscroll = function() {
+      if ((scrollDiv.offsetHeight + scrollDiv.scrollTop) >= contentDiv.offsetHeight) {
+        var content = "complacently";
+        contentDiv.innerHTML += getRandomIndentedText(content);
+      }
+    };
+  </script>
+</body>
+</html>
