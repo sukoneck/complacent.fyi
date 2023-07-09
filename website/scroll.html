@@ -29,25 +29,249 @@
     var word = "complacently";
     contentDiv.innerHTML += addVerticalWord(word) + addVerticalWord(word) + addVerticalWord(word);
 
-    // Increase indentation
+    ////////
     var maxIndent = 0;
-    function getRandomIndentedText(content) {
+    var cursor = 0;
+
+    function stageOne(char, indent) {
+      return '<span style="display: block; text-indent: ' + indent + 'ch">' + char + '</span>';
+    }
+
+    function stageTwo(char, indent) {
+      return '<span style="display: block; font-size: xx-large; text-indent: ' + indent + 'ch">' + char + '</span>';
+    }
+
+    function stageThree(string) {
+      return '<span style="display: block; text-align: center;">' + string + '</span>';
+    }
+
+    function formatContent(content, stageFunction) {
       var text = "";
       for (var i = 0; i < content.length; i++) {
         var indent = Math.floor(Math.random() * (maxIndent + 1));
-        text += '<span style="display: block; text-indent: ' + indent + 'ch">' + content[i] + '</span>';
-      }
-      if (maxIndent < 1000) {
-        maxIndent++;
+        text += stageFunction(content[i], indent);
       }
       return text;
     }
 
+    function updateMaxIndent() {
+      if (cursor < 50) {
+        maxIndent += Math.floor(maxIndent / 10) + 1;
+      } else if (cursor < 100) {
+        maxIndent -= Math.floor(maxIndent / 10) + 1;
+      } else if (cursor < 175) {
+        maxIndent++;
+        maxIndent += Math.floor(maxIndent / 10) + 1;
+      }
+    }
+
+    function unravel(content) {
+      var text = "";
+
+      if (cursor < 50 || cursor < 100) {
+        text = formatContent(content[0], stageOne);
+      } else if (cursor < 175) {
+        text = formatContent([content[1]], stageTwo);
+      } else if (cursor == 175) {
+        text = stageThree(content[2]);
+      }
+
+      updateMaxIndent();
+      cursor++;
+      return text;
+    }
+
+
+    // // Things start to unravel
+    // var maxIndent = 0;
+    // var cursor = 0;
+
+    // function stageOne(char, indent) {
+    //   return '<span style="display: block; text-indent: ' + indent + 'ch">' + char + '</span>';
+    // }
+
+    // function stageTwo(char, indent) {
+    //   return '<span style="display: block; font-size: xx-large; text-indent: ' + indent + 'ch">' + char + '</span>';
+    // }
+
+    // function stageThree(string) {
+    //   return '<span style="display: block; text-align: center;">' + string + '</span>';
+    // }
+
+    // function generateContent(content, stageFunction) {
+    //   var text = "";
+    //   for (var i = 0; i < content.length; i++) {
+    //     text += stageFunction(content[i], Math.floor(Math.random() * (maxIndent + 1)));
+    //   }
+    //   return text;
+    // }
+
+    // function getRandomIndentedText(content) {
+    //   var text = "";
+    //   var contentOne = [content[0]];
+    //   var contentTwo = [content[1]];
+    //   var contentThree = [content[2]];
+
+    //   if (cursor < 50) {
+    //     text = generateContent(contentOne, stageOne);
+    //     maxIndent += Math.floor(maxIndent / 10) + 1;
+    //   } else if (cursor < 100) {
+    //     text = generateContent(contentOne, stageOne);
+    //     maxIndent -= Math.floor(maxIndent / 10) + 1;
+    //   } else if (cursor < 175) {
+    //     maxIndent++;
+    //     text = generateContent(contentTwo, stageTwo);
+    //     maxIndent += Math.floor(maxIndent / 10) + 1;
+    //   } else if (cursor == 175) { // Drop the conditional for infinite scroll
+    //     text = stageThree(contentThree);
+    //   }
+
+    //   cursor++;
+    //   return text;
+    // }
+
+
+    // var maxIndent = 0;
+    // var cursor = 0;
+
+    // function stageOne(char, indent) {
+    //   return '<span style="display: block; text-indent: ' + indent + 'ch">' + char + '</span>';
+    // }
+
+    // function stageTwo(char, indent) {
+    //   return '<span style="display: block; font-size: xx-large; text-indent: ' + indent + 'ch">' + char + '</span>';
+    // }
+
+    // function stageThree(string) {
+    //   return '<span style="display: block; text-align: center;">' + string + '</span>';
+    // }
+
+    // function getRandomIndentedText(content) {
+    //   var text = "";
+    //   if (cursor < 50) {
+    //     for (var i = 0; i < content.length; i++) {
+    //       text += stageOne(content[i], Math.floor(Math.random() * (maxIndent + 1)));
+    //     }
+    //     maxIndent += Math.floor(maxIndent / 10) + 1;
+    //   } else if (cursor < 100) {
+    //     for (var i = 0; i < content.length; i++) {
+    //       text += stageOne(content[i], Math.floor(Math.random() * (maxIndent + 1)));
+    //     }
+    //     maxIndent -= Math.floor(maxIndent / 10) + 1;
+    //   } else if (cursor < 175) {
+    //     maxIndent++;
+    //     text += stageTwo("🫥", Math.floor(Math.random() * (maxIndent + 1)));
+    //     maxIndent += Math.floor(maxIndent / 10) + 1;
+    //   } else if (cursor == 175) { // Drop the conditional for infinite scroll
+    //     text += stageThree("END");
+    //   }
+
+    //   cursor++;
+    //   return text;
+    // }
+
+    // function getRandomIndentedText(content) {
+    //   var text = "";
+    //   // Things start to unravel
+    //   if (cursor < 50) {
+    //     for (var i = 0; i < content.length; i++) {
+    //       indent = Math.floor(Math.random() * (maxIndent + 1)); // Update indent inside the loop
+    //       text += '<span style="display: block; text-indent: ' + indent + 'ch">' + content[i] + '</span>';
+    //     }
+    //     maxIndent += Math.floor(maxIndent / 10) + 1;
+    //   } else if (cursor < 100) {
+    //     for (var i = 0; i < content.length; i++) {
+    //       indent = Math.floor(Math.random() * (maxIndent + 1)); // Update indent inside the loop
+    //       text += '<span style="display: block; text-indent: ' + indent + 'ch">' + content[i] + '</span>';
+    //     }
+    //     maxIndent -= Math.floor(maxIndent / 10) + 1;
+    //   } else {
+    //     maxIndent++;
+    //     indent = Math.floor(Math.random() * (maxIndent + 1)); // Update indent inside the loop
+    //     text += '<span style="display: block; font-size: xx-large; text-indent: ' + indent + 'ch">🫥</span>';
+    //     maxIndent += Math.floor(maxIndent / 10) + 1;
+    //   }
+
+    //   cursor++;
+    //   return text;
+    // }
+
+
+    // function getRow(content, stage) {
+    //   var text = "";
+
+    //   for (var i = 0; i < content.length; i++) {
+    //     indent = Math.floor(Math.random() * (maxIndent + 1));
+    //     if (stage == 1) {
+    //       text += '<span style="display: block; text-indent: ' + indent + 'ch">' + content[i] + '</span>';
+    //     } else if (stage == 2) {
+    //       text += '<span style="display: block; font-size: xx-large; text-indent: ' + indent + 'ch">' + content[i] + '</span>';
+    //     } else if (stage == 3) {
+    //       text += '<span style="display: block; font-size: xx-large; text-indent: ' + indent + 'ch">' + content[i] + '</span>';
+    //     }
+    //   }
+
+    //   return text;
+
+    // }
+
+    // function getRandomIndentedText(content) {
+    //   var text = "";
+
+    //   if (cursor < 50) {
+    //     text += getRow(content, 1);
+    //     maxIndent += Math.floor(maxIndent / 10) + 1;
+    //   } else if (cursor < 100) {
+    //     text += getRow(content, 1);
+    //     maxIndent -= Math.floor(maxIndent / 10) + 1;
+    //   } else if (cursor < 150) {
+    //     maxIndent++;
+    //     text += getRow("🫥", 2);
+    //     maxIndent += Math.floor(maxIndent / 15) + 1;
+    //   } else {
+    //     text += getRow("END", 3);
+    //   }
+
+    //   cursor++;
+    //   return text;
+    // }
+
+
+    // // Increase indentation
+    // var maxIndent = 0;
+    // var cursor = 0;
+    // var maxed = false;
+    // function getRandomIndentedText(content) {
+    //   var text = "";
+    //   var indent = 0; // Declare indent outside of the loop
+    //   for (var i = 0; i < content.length; i++) {
+    //     indent = Math.floor(Math.random() * (maxIndent + 1)); // Update indent inside the loop
+    //     text += '<span style="display: block; text-indent: ' + indent + 'ch">' + content[i] + '</span>';
+    //   }
+    //   // Things start to unravel
+    //   if (cursor < 100) {
+    //     maxIndent += Math.floor(maxIndent / 10) + 1;
+    //   } else if (cursor < 200) {
+    //     maxIndent -= Math.floor(maxIndent / 10) + 1;
+    //   } else {
+    //     text += '<span style="display: block; font-size: xx-large; text-indent: ' + indent + 'ch">🫥</span>';
+    //     maxIndent += Math.floor(maxIndent / 10) + 1;
+    //   }
+
+    //   cursor++;
+    //   return text;
+    // }
+
+
     // Infinite scroll
     scrollDiv.onscroll = function() {
       if ((scrollDiv.offsetHeight + scrollDiv.scrollTop) >= contentDiv.offsetHeight) {
-        var content = "complacently";
-        contentDiv.innerHTML += getRandomIndentedText(content);
+        var content = [
+          "complacently",
+          "🫥",
+          "END"
+        ];
+        contentDiv.innerHTML += unravel(content);
       }
     };
   </script>
