@@ -9,7 +9,6 @@ import (
 	"net/http"
 	"os"
 	"strings"
-	"time"
 )
 
 var (
@@ -51,11 +50,17 @@ func getEnvOrDefault(key, defaultValue string) string {
 	return defaultValue
 }
 
+func printHandlerIndex(w http.ResponseWriter) {
+	var paths []string
+	for path := range moduleHandlers {
+		paths = append(paths, "curl complacent.fyi/"+path)
+	}
+	paths = append(paths, "curl complacent.fyi/rand")
+	fmt.Fprintf(w, "%s\n", strings.Join(paths, "\n"))
+}
+
 func main() {
 	var handlerFuncs []func(http.ResponseWriter, *http.Request) // for randler
-
-	// initialize global pseudo random generator
-	rand.Seed(time.Now().Unix())
 
 	// Create handlers from map
 	for route, handler := range moduleHandlers {
@@ -73,7 +78,7 @@ func main() {
 		if strings.Contains(r.Header.Get("User-Agent"), "Mozilla") {
 			http.ServeFile(w, r, "./website/unravel.html")
 		} else {
-			fmt.Fprintf(w, "https://complacent.fyi/unravel\n")
+			fmt.Fprintf(w, "\033[34;4mhttps://complacent.fyi/unravel\033[0m\n")
 		}
 	})
 
@@ -92,12 +97,7 @@ func main() {
 		if strings.Contains(r.Header.Get("User-Agent"), "Mozilla") {
 			http.ServeFile(w, r, "./website"+r.URL.Path)
 		} else {
-			var paths []string
-			for path := range moduleHandlers {
-				paths = append(paths, "curl complacent.fyi/"+path)
-			}
-			paths = append(paths, "curl complacent.fyi/rand")
-			fmt.Fprintf(w, "%s\n", strings.Join(paths, "\n"))
+			printHandlerIndex(w)
 		}
 	})
 

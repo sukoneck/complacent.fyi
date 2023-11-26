@@ -15,7 +15,7 @@ commits to main are deployed to heroku
 
 ```sh
 # build local
- go mod tidy && go build && ./complacent
+go mod tidy && go build && ./complacent
 
 # tail logs
 heroku login && heroku logs --tail --app complacent
