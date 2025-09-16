@@ -2,18 +2,19 @@
 <html lang="en">
 
 <head>
-  <script>
-    fetch('head.html')
-      .then(response => response.text())
-      .then(data => document.querySelector('head').innerHTML = data);
-  </script>
+  <style>html{opacity:0;transition:opacity .15s}</style>
+  <noscript><style>html{opacity:1}</style></noscript>
+  <script src="/head.js"></script>
+  <script defer src="https://unpkg.com/cursor-effects@latest/dist/browser.js"></script>
+  <script> window.addEventListener("load", () => { new cursoreffects.ghostCursor(); }); </script>
 
+  <!-- <script src="/head.js"></script>
   <script src="https://unpkg.com/cursor-effects@latest/dist/browser.js"></script>
   <script>
     window.addEventListener("load", (event) => {
       new cursoreffects.ghostCursor();
     });
-  </script>
+  </script> -->
 </head>
 
 <body>
@@ -28,10 +29,10 @@
   <p id="dynamicLinks"></p>
 
   <script>
-    fetch('/config/landing')
+    fetch('/config')
       .then(response => response.json())
       .then(data => {
-        var paths = data.paths;
+        var paths = data.bloops.landing.paths;
 
         var linkContainer = document.getElementById('dynamicLinks');
 

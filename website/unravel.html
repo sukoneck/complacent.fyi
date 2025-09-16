@@ -17,18 +17,18 @@
   <script>
     // Get configurable variables
 
-    fetch('/config/unravel')
+    fetch('/config')
     .then(response => response.json())
     .then(data => {
       var lengths = {
-        "mobile": data.mobile,
-        "browser": data.browser
+        "mobile": data.bloops.unravel.mobile,
+        "browser": data.bloops.unravel.browser
       };
 
       var contents = [
-        data.contents[0],
-        data.contents[1],
-        data.contents[2]
+        data.bloops.unravel.contents[0],
+        data.bloops.unravel.contents[1],
+        data.bloops.unravel.contents[2]
       ];
 
       // Determine length
