@@ -34,11 +34,11 @@ export const handle = (req: Request) => {
   const currentTime = formatTime(tz);
   const location = cleanLocation(tz);
 
-  // // Browser? → plain
-  // const accept = req.headers.get("Accept") || "";
-  // if (accept.includes("text/html")) {
-  //   return text(`it is ${currentTime} in ${location}\n`);
-  // }
+  // Browser? → plain
+  const accept = req.headers.get("Accept") || "";
+  if (accept.includes("text/html")) {
+    return text(`it is ${currentTime} in ${location}\n`);
+  }
 
   // CLI → ANSI
   const c = colorCode();
