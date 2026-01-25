@@ -37,7 +37,7 @@ export const config = {
     bloops: {
         hello: "",
         help: "",
-        home: Object.keys(routes).map(k => k.replace(/^\//, "").replace("help", "")), // help would be redundant
+        home: Object.keys(routes).map(k => k.replace(/^\//, "")).filter(k => k && k !== "help"), // help would be redundant
         ip: "",
         rand: "",
         time: "",
