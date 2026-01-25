@@ -19,6 +19,13 @@ export const text = (content: string, init?: ResponseInit) =>
 export const website = (content: string, init?: ResponseInit) =>
     new Response(content, { headers: { "content-type": "text/html; charset=utf-8" }, ...init });
 
+export function color() {
+    // To use this with text(): \u001b[${color()}m <content> \u001b[0m
+    const buf = new Uint32Array(1);
+    crypto.getRandomValues(buf);
+    return 31 + (buf[0] % 6); // 31..36
+}
+
 const routes: Record<string, Handler> = {
     "/hello": hello,
     "/help": help,
