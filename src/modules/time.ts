@@ -26,20 +26,17 @@ function colorCode() {
   return 31 + (buf[0] % 6); // 31..36
 }
 
-export const handle = (req: Request) => {
+export const handle = (req: Request, browser?: boolean) => {
   const tzList = Intl.supportedValuesOf("timeZone");
   const tz = pick(tzList);
 
   const currentTime = formatTime(tz);
   const location = cleanLocation(tz);
 
-  // Browser? → plain
-  const accept = req.headers.get("Accept") || "";
-  if (accept.includes("text/html")) {
+  if (browser) {
     return text(`it is ${currentTime} in ${location}\n`);
+  } else {
+    const c = colorCode();
+    return text(`it is \u001b[${c}m${currentTime}\u001b[0m in \u001b[${c}m${location}\u001b[0m\n`);
   }
-
-  // CLI → ANSI
-  const c = colorCode();
-  return text(`it is \u001b[${c}m${currentTime}\u001b[0m in \u001b[${c}m${location}\u001b[0m\n`);
 };
