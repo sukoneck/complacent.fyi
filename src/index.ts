@@ -27,6 +27,7 @@ export function color() {
 }
 
 const routes: Record<string, Handler> = {
+    "/contribute": () => redirect(config.bloops.contribute),
     "/hello": hello,
     "/help": help,
     "/": home,
@@ -42,6 +43,7 @@ const routes: Record<string, Handler> = {
 
 export const config = {
     bloops: {
+        contribute: "https://github.com/sukoneck/complacent.fyi",
         hello: "",
         help: "",
         home: Object.keys(routes).map(k => k.replace(/^\//, "")).filter(k => k),
