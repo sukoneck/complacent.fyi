@@ -2,6 +2,7 @@ import { handle as hello } from "./modules/hello";
 import { handle as help } from "./modules/help";
 import { handle as home } from "./modules/home";
 import { handle as ip } from "./modules/ip";
+import { handle as rotate } from "./modules/rotate";
 import { handle as time } from "./modules/time";
 import { handle as unravel } from "./modules/unravel";
 
@@ -27,7 +28,7 @@ export function color() {
 }
 
 const routes: Record<string, Handler> = {
-    "/contribute": () => redirect(config.bloops.contribute),
+    "/contribute": () => redirect(config.bloops.contribute.url),
     "/hello": hello,
     "/help": help,
     "/": home,
@@ -37,18 +38,20 @@ const routes: Record<string, Handler> = {
         const h = pool[Math.floor(Math.random() * pool.length)];
         return h(req, browser);
     },
+    "/rotate": rotate,
     "/time": time,
     "/unravel": unravel,
 };
 
 export const config = {
     bloops: {
-        contribute: "https://github.com/sukoneck/complacent.fyi",
+        contribute: { url: "https://github.com/sukoneck/complacent.fyi" },
         hello: "",
         help: "",
         home: Object.keys(routes).map(k => k.replace(/^\//, "")).filter(k => k),
         ip: "",
         rand: "",
+        rotate: { url: "https://raw.githubusercontent.com/sukoneck/gen-01/refs/heads/main/index.html" },
         time: "",
         unravel: {
             mobile: "52",
