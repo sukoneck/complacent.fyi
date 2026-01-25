@@ -2,13 +2,7 @@
 
 ## Use
 
-https://complacent.fyi
-
-or
-
-```sh
-curl complacent.fyi
-```
+https://complacent.fyi or `curl -sL complacent.fyi`
 
 ## Notes
 
