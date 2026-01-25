@@ -2,7 +2,7 @@
 
 ## Use
 
-https://complacent.fyi or `curl -sL complacent.fyi`
+[complacent.fyi](https://complacent.fyi) ***&*** `curl -sL complacent.fyi`
 
 ## Notes
 
