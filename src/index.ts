@@ -34,7 +34,7 @@ const routes: Record<string, Handler> = {
     "/": home,
     "/ip": ip,
     "/rand": (req, browser) => {
-        const pool: Handler[] = [hello, ip, time];
+        const pool: Handler[] = [hello, ip, rotate, time, unravel];
         const h = pool[Math.floor(Math.random() * pool.length)];
         return h(req, browser);
     },
