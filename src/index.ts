@@ -1,31 +1,44 @@
 import { handle as hello } from "./modules/hello";
+import { handle as help } from "./modules/help";
+import { handle as home } from "./modules/home";
 import { handle as ip } from "./modules/ip";
 import { handle as time } from "./modules/time";
+import { handle as unravel } from "./modules/unravel";
 
-type Handler = (req: Request) => Response | Promise<Response>;
+type Handler = (req: Request, browser?: boolean) => Response | Promise<Response>;
 
-const oops = () => new Response("whoopsies\n", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
+export const oops = () =>
+    new Response("whoopsies\n", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
 
-const txt = (s: string, init?: ResponseInit) =>
+export const redirect = (location: string, status: number = 307) =>
+    new Response(null, { status, headers: { "Location": location } });
+
+export const text = (s: string, init?: ResponseInit) =>
     new Response(s, { headers: { "content-type": "text/plain; charset=utf-8" }, ...init });
+
+export const website = (s: string, init?: ResponseInit) =>
+    new Response(s, { headers: { "content-type": "text/html; charset=utf-8" }, ...init });
 
 const routes: Record<string, Handler> = {
     "/hello": hello,
+    "/help": help,
+    "/": home,
     "/ip": ip,
-    "/rand": (req) => {
+    "/rand": (req, browser) => {
         const pool: Handler[] = [hello, ip, time];
         const h = pool[Math.floor(Math.random() * pool.length)];
-        return h(req);
+        return h(req, browser);
     },
     "/time": time,
-    "/unravel": () => txt("https://complacent.fyi/unravel\n"),
+    "/unravel": unravel,
 };
 
-const config = {
+export const config = {
     bloops: {
         hello: "",
+        help: "",
+        home: Object.keys(routes).map(k => k.replace(/^\//, "")),
         ip: "",
-        landing: Object.keys(routes),
         rand: "",
         time: "",
         unravel: {
@@ -38,10 +51,11 @@ const config = {
 
 export default {
     async fetch(req: Request): Promise<Response> {
-        const path = new URL(req.url).pathname.replace(/\/$/, "");
-        if (path.startsWith("/config")) {
-            return Response.json(config);
-        }
-        return routes[path] ? routes[path](req) : oops();
-    },
+        const browser = ((req.headers.get("accept") || "").includes("text/html")) ? true : false;
+        const path = new URL(req.url).pathname;
+
+        if (path.startsWith("/config")) { return Response.json(config); }
+
+        return routes[path] ? routes[path](req, browser) : oops();
+    }
 };

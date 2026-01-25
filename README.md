@@ -4,22 +4,19 @@
 
 https://complacent.fyi
 
+or
+
 ```sh
-curl complacent.fyi/hello
-curl complacent.fyi/time
-curl complacent.fyi/ip
+curl complacent.fyi
 ```
 
-## Run locally
+## Dev
+
 ```sh
 npm i -D wrangler
-npx wrangler dev
+npx wrangler dev --local
 ```
 
 ## Deploy
 
-Automatic when committed to `main`.
-
-```sh
-npx wrangler deploy
-```
+Automatic when committed to `main` or `npx wrangler deploy`.

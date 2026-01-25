@@ -1,1 +1,3 @@
-export const handle = () => new Response("hello\n", { headers: { "content-type": "text/plain; charset=utf-8" } });
+import { text } from '..';
+
+export const handle = () => text("hello\n");

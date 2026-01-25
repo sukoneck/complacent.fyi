@@ -1,5 +1,4 @@
-const PLAIN = { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } as const;
-const text = (s: string) => new Response(s, { headers: PLAIN });
+import { text } from "..";
 
 function pick<T>(arr: T[]): T {
   const buf = new Uint32Array(1);
@@ -42,7 +41,5 @@ export const handle = (req: Request) => {
 
   // CLI → ANSI
   const c = colorCode();
-  return text(
-    `it is \u001b[${c}m${currentTime}\u001b[0m in \u001b[${c}m${location}\u001b[0m\n`
-  );
+  return text(`it is \u001b[${c}m${currentTime}\u001b[0m in \u001b[${c}m${location}\u001b[0m\n`);
 };

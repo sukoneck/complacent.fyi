@@ -7,40 +7,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🫥</text></svg>"></link>
   <link href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&display=swap" rel="stylesheet">
-  <link id="stylesheet" rel="stylesheet" href="styles.css">
-
+  <link id="stylesheet" rel="stylesheet" href="../websites/home/style.css">
   <script defer src="https://unpkg.com/cursor-effects@latest/dist/browser.js"></script>
   <script> window.addEventListener("load", () => { new cursoreffects.ghostCursor(); }); </script>
 </head>
 
 <body>
-  <h1 onclick="alert('🫥')">
-    🫥
-  </h1>
-
-  <h2>
-    complacent.FYI
-  </h2>
-
-  <p id="dynamicLinks"></p>
-
+  <h1 onclick="alert('🫥'.repeat(420))">🫥</h1>
+  <h2>complacent.FYI</h2>
+  <p id="paths"></p>
   <script>
-    fetch('/config')
-      .then(response => response.json())
-      .then(data => {
-        var paths = data.bloops.landing;
-
-        var linkContainer = document.getElementById('dynamicLinks');
-
-        paths.forEach(path => {
-          var a = document.createElement('a');
-          a.href = path;
-          a.textContent = path;
-          linkContainer.appendChild(a);
-        });
-      });
+    fetch('/config').then(response => response.json()).then(data => paths.innerHTML =
+      data.bloops.home.map(path =>`<a href="${path}">${path}</a>`).join(''));
   </script>
-
 </body>
-
 </html>
