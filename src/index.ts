@@ -13,11 +13,11 @@ export const oops = () =>
 export const redirect = (location: string, status: number = 307) =>
     new Response(null, { status, headers: { "Location": location } });
 
-export const text = (s: string, init?: ResponseInit) =>
-    new Response(s, { headers: { "content-type": "text/plain; charset=utf-8" }, ...init });
+export const text = (content: string, init?: ResponseInit) =>
+    new Response(content, { headers: { "content-type": "text/plain; charset=utf-8" }, ...init });
 
-export const website = (s: string, init?: ResponseInit) =>
-    new Response(s, { headers: { "content-type": "text/html; charset=utf-8" }, ...init });
+export const website = (content: string, init?: ResponseInit) =>
+    new Response(content, { headers: { "content-type": "text/html; charset=utf-8" }, ...init });
 
 const routes: Record<string, Handler> = {
     "/hello": hello,
@@ -37,7 +37,7 @@ export const config = {
     bloops: {
         hello: "",
         help: "",
-        home: Object.keys(routes).map(k => k.replace(/^\//, "")).filter(k => k && k !== "help"), // help would be redundant
+        home: Object.keys(routes).map(k => k.replace(/^\//, "")).filter(k => k),
         ip: "",
         rand: "",
         time: "",
