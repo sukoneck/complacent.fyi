@@ -51,7 +51,10 @@ export const config = {
         home: Object.keys(routes).map(k => k.replace(/^\//, "")).filter(k => k),
         ip: "",
         rand: "",
-        rotate: { url: "https://raw.githubusercontent.com/sukoneck/gen-01/refs/heads/main/index.html" },
+        rotate: {
+            fps: true,
+            url: "https://raw.githubusercontent.com/sukoneck/gen-01/refs/heads/main/index.html"
+        },
         time: "",
         unravel: {
             mobile: "52",
