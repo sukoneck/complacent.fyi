@@ -1,3 +1,4 @@
+import { handle as driftwood } from "./modules/driftwood";
 import { handle as hello } from "./modules/hello";
 import { handle as help } from "./modules/help";
 import { handle as home } from "./modules/home";
@@ -6,7 +7,9 @@ import { handle as rotate } from "./modules/rotate";
 import { handle as time } from "./modules/time";
 import { handle as unravel } from "./modules/unravel";
 
-type Handler = (req: Request, browser?: boolean) => Response | Promise<Response>;
+export type Env = { DRIFTWOOD: { fetch(req: Request): Promise<Response> } };
+
+type Handler = (req: Request, browser?: boolean, env?: Env) => Response | Promise<Response>;
 
 export const oops = () =>
     new Response("whoopsies\n", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
@@ -29,6 +32,7 @@ export function color() {
 
 const routes: Record<string, Handler> = {
     "/contribute": () => redirect(config.bloops.contribute.url),
+    "/driftwood": driftwood,
     "/hello": hello,
     "/help": help,
     "/": home,
@@ -46,6 +50,7 @@ const routes: Record<string, Handler> = {
 export const config = {
     bloops: {
         contribute: { url: "https://github.com/sukoneck/complacent.fyi" },
+        driftwood: { prefix: "/driftwood" },
         hello: "",
         help: "",
         home: Object.keys(routes).map(k => k.replace(/^\//, "")).filter(k => k),
@@ -65,12 +70,13 @@ export const config = {
 };
 
 export default {
-    async fetch(req: Request): Promise<Response> {
+    async fetch(req: Request, env: Env): Promise<Response> {
         const browser = ((req.headers.get("accept") || "").includes("text/html")) ? true : false;
         const path = new URL(req.url).pathname;
 
         if (path.startsWith("/config")) { return Response.json(config); }
+        if (path.startsWith("/driftwood/")) { return driftwood(req, browser, env); }
 
-        return routes[path] ? routes[path](req, browser) : oops();
+        return routes[path] ? routes[path](req, browser, env) : oops();
     }
 };

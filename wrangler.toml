@@ -7,6 +7,10 @@ workers_dev = false
 binding = "ASSETS"
 directory = "src/assets"
 
+[[services]]
+binding = "DRIFTWOOD"
+service = "driftwood"
+
 [[routes]]
 pattern = "complacent.fyi"
 custom_domain = true
