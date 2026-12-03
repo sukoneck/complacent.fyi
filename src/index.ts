@@ -31,7 +31,7 @@ export function color() {
 }
 
 const routes: Record<string, Handler> = {
-    "/contribute": () => redirect(config.bloops.contribute.url),
+    // "/contribute": () => redirect(config.bloops.contribute.url),
     "/driftwood": driftwood,
     "/hello": hello,
     "/help": help,
