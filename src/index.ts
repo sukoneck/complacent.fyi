@@ -2,7 +2,6 @@ import { handle as hello } from "./modules/hello";
 import { handle as help } from "./modules/help";
 import { handle as home } from "./modules/home";
 import { handle as ip } from "./modules/ip";
-import { handle as rotate } from "./modules/rotate";
 import { handle as time } from "./modules/time";
 import { handle as unravel } from "./modules/unravel";
 
@@ -28,17 +27,10 @@ export function color() {
 }
 
 const routes: Record<string, Handler> = {
-    // "/contribute": () => redirect(config.bloops.contribute.url),
     "/hello": hello,
     "/help": help,
     "/": home,
     "/ip": ip,
-    "/rand": (req, browser) => {
-        const pool: Handler[] = [hello, ip, rotate, time, unravel];
-        const h = pool[Math.floor(Math.random() * pool.length)];
-        return h(req, browser);
-    },
-    "/rotate": rotate,
     "/time": time,
     "/unravel": unravel,
 };
@@ -47,12 +39,11 @@ const routes: Record<string, Handler> = {
 const sites = {
     driftwood: { url: "https://driftwood.complacent.fyi" },
     fields: { url: "https://fields.complacent.fyi" },
+    rotate: { url: "https://rotate.complacent.fyi" },
 };
 
 export const config = {
     bloops: {
-        contribute: { url: "https://github.com/sukoneck/complacent.fyi" },
-        ...sites,
         hello: "",
         help: "",
         home: Object.fromEntries([
@@ -60,11 +51,6 @@ export const config = {
             ...Object.entries(sites).map(([k, { url }]) => [k, url]),
         ].sort()) as Record<string, string>,
         ip: "",
-        rand: "",
-        rotate: {
-            fps: true,
-            url: "https://raw.githubusercontent.com/sukoneck/gen-01/refs/heads/main/index.html"
-        },
         time: "",
         unravel: {
             mobile: "52",
@@ -79,8 +65,12 @@ export default {
         const browser = ((req.headers.get("accept") || "").includes("text/html")) ? true : false;
         const path = new URL(req.url).pathname;
 
-        if (path.startsWith("/config")) { return Response.json(config); }
+        const res = path.startsWith("/config") ? Response.json(config)
+            : routes[path] ? await routes[path](req, browser)
+            : oops();
 
-        return routes[path] ? routes[path](req, browser) : oops();
+        // src/assets/_headers only covers static files, so set the same header here.
+        res.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive, nosnippet, noimageindex");
+        return res;
     }
 };
