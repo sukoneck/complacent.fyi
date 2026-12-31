@@ -18,7 +18,7 @@
   <p id="paths"></p>
   <script>
     fetch('/config').then(response => response.json()).then(data => paths.innerHTML =
-      data.bloops.home.map(path =>`<a href="${path}">${path}</a>`).join(''));
+      Object.entries(data.bloops.home).map(([name, link]) => `<a href="${link}">${name}</a>`).join(''));
   </script>
 </body>
 </html>
